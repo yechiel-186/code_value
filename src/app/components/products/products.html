@@ -1,0 +1,43 @@
+<div class="container">
+    <div class="header">
+        <div class="add-product">
+            <button class="btn btn-success" (click)="addProduct()">Add Product</button>
+        </div>
+        <div class="search-product">
+            <input type="text" placeholder="Search Product" [ngModel]="searchTerm"
+                (ngModelChange)="searchTerm = $event; searchProduct()">
+        </div>
+        <div class="sort-product">
+            <select class="form-select" [(ngModel)]="sortBy" (ngModelChange)="sortProducts()">
+                <option value="name">Name</option>
+                <option value="date">Recently Added</option>
+            </select>
+        </div>
+    </div>
+    <div class="products">
+
+        <div class="products-list">
+            @for (p of displayProducts; track p.id) {
+            <div class="product-box" (click)="viewProduct(p.id)">
+                <div class="product-image">
+                    <img src="logo.jpeg">
+                </div>
+                <div class="product-details">
+                    <h4>{{ p.name }}</h4>
+                    <span>{{ p.description }}</span>
+                </div>
+                <div class="button">
+                    <button class="btn btn-warning"
+                        (click)="deleteProduct(p.id); $event.stopPropagation()">Delete</button>
+                </div>
+            </div>
+            }
+        </div>
+        @if(displayProduct) {
+        <div class="product-page">
+            <app-product [newProduct]="newProduct" [inputId]="displayProductId"
+                (close)="closeProduct($event)"></app-product>
+        </div>
+        }
+    </div>
+</div>
